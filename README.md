@@ -1,6 +1,7 @@
 # Irmo Fire Station Demand Prediction  
 **Project B – CSCE580 (Fall 2025)**  
 **Live App:** https://irmo-fire-demand.streamlit.app  
+**Report:** [docs/report.pdf](docs/report.pdf) · **Slides:** [docs/presentation.pdf](docs/presentation.pdf)  
 
 This project builds a Streamlit web application that analyzes Irmo Fire Station's incident demand and the impact of weather conditions.  
 The app provides hourly seasonality patterns, weather relationships, response-time analysis, and simple next-week forecasts.
@@ -18,6 +19,10 @@ irmo-fire-demand/
 │   ├── app.py
 │   ├── get_weatherdata.ipynb
 │   └── .streamlit/
+│
+├── docs/
+│   ├── presentation.pdf
+│   └── report.pdf
 │
 ├── Data/
 │   ├── incidents.csv
@@ -58,7 +63,7 @@ The app provides:
 ---
 
 ### **4. Response-Time Analysis**
-The app computes response times using incident timestamps and provides:
+The app computes the time from alarm to dispatch (`DISPATCH CREATED DATE` − `ALARM DATE TIME`). The `1ST UNIT ON SCENE` column in the data holds unit names, not times, so on-scene response time cannot be computed. The app provides:
 
 - Weather impact on response time  
 - Hour × day heatmaps  
@@ -112,7 +117,7 @@ You can configure:
 - Gradient Boosting Models  
 
 ### **Response-Time Models**
-Predict response minutes using hour, day, and weather data.
+Predict alarm-to-dispatch minutes using hour, day, and weather data.
 
 ---
 
@@ -131,11 +136,13 @@ streamlit run app.py
 
 ## Results Summary
 
-- Clear daily and hourly seasonality  
-- Weather (especially rain) affects incident counts  
-- Scenario forecasts give insight into next week demand  
-- Response-time variation explained partially by weather  
-- Random Forest performs best overall for counts prediction  
+Default settings: train March–July 2025, test August 2025. Full details in the [report](docs/report.pdf).
+
+- Clear daily pattern: about twice as many calls between 8 am and 8 pm (0.78 per hour) as at night (0.39); busiest hour 3 pm
+- Hours with heavy rain (> 5 mm) had about twice the average number of calls, but there were only 32 such hours
+- Gradient boosting has the lowest error for next-hour counts (RMSE 0.585); random forest is close (0.609); all models beat the naive seasonal baseline (0.707)
+- Weather features lower the random forest's RMSE from 0.643 to 0.609
+- Alarm-to-dispatch time has a median of 4 minutes; no model beat simply predicting the training median
 
 ---
 
